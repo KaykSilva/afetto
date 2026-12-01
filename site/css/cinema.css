@@ -7,39 +7,50 @@ html, body { overflow-x: clip; }
 .intro body { overflow: hidden; }
 #loader .mark { position: relative; width: min(460px, 76vw); aspect-ratio: 1536/1024; }
 #loader .mark > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-#loader img { opacity: 0; }
+/* Abertura em CSS: aparece na primeira pintura, sem esperar os scripts. */
+.intro #loader img { opacity: 0; animation: logo-in 0.4s 0.6s ease-out both; }
+.intro #loader svg { animation: logo-in 0.35s 0.85s ease-in reverse both; }
+.intro #loader .draw { animation: thread 0.7s cubic-bezier(0.5, 0, 0.2, 1) both; }
+.intro #loader .draw:nth-child(n + 3) { animation-delay: 0.15s; }
+@keyframes logo-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes thread { from { stroke-dashoffset: 1.01; } to { stroke-dashoffset: 0; } }
 #loader .draw { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
 .backdrop { position: fixed; inset: 0; z-index: -1; background: var(--wine); opacity: 0; pointer-events: none; }
 .cine .builder, .cine .craft { background: transparent; }
 
-.craft { background: var(--wine); color: var(--cream); min-height: 100svh; display: grid; align-items: center; padding: 5rem 0; }
-.craft h2 { color: var(--cream); }
-.craft p, .craft .steps span { color: var(--pink); }
-.craft .accent, .craft .eyebrow, .contact .accent { color: var(--orange); }
-.craft .steps b { color: var(--cream); }
-.craft .steps li::before { box-shadow: 0 0 0 5px var(--wine), 0 0 0 8px var(--orange); }
-.craft .craft-scene { position: relative; aspect-ratio: 4/3; border-radius: var(--r-lg); overflow: hidden; background: radial-gradient(circle, rgba(239, 145, 170, 0.2), transparent 70%), var(--cream); }
-.craft .box3d, .craft .photo { position: absolute; inset: 0; width: 100%; height: 100%; }
-.craft .box3d { display: block; opacity: 0; }
-.craft .photo, .craft .photo:hover { transform: none; transition: none; }
-.craft .photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Feito à mão: a página é a mesa. Sem moldura; a caixa e a sombra pousam no próprio fundo. */
+.craft { position: relative; min-height: 100svh; display: grid; align-items: center; padding: 5rem 0; overflow: clip;
+  background: radial-gradient(50% 48% at 34% 52%, rgba(243, 184, 199, 0.8), rgba(243, 184, 199, 0.3) 55%, transparent 100%), var(--grain), var(--cream); }
+.cine .craft { background: radial-gradient(50% 48% at 34% 52%, rgba(243, 184, 199, 0.8), rgba(243, 184, 199, 0.3) 55%, transparent 100%), var(--grain), var(--cream); }
+.craft .wrap { position: static; }
+.craft-text { position: relative; z-index: 1; grid-column: 2; }
+.craft p { color: var(--ink-soft); }
+.craft .craft-scene { position: absolute; inset: 0; }
+.craft .box3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.6s; }
 .craft.is-mounted .box3d { opacity: 1; }
+.craft .photo, .craft .photo:hover { position: absolute; left: 5%; top: 18%; width: 50%; height: 64%; aspect-ratio: auto; border-radius: 0; box-shadow: none; transform: none; transition: none;
+  mix-blend-mode: multiply; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); }
+.craft .photo img { width: 100%; height: 100%; object-fit: contain; }
 .craft.is-mounted .photo { visibility: hidden; }
 .craft .craft-description { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-/* O layout não depende do 3D ter montado: nada pula durante a rolagem. */
+.contact .accent, .contact .eyebrow { color: var(--orange); }
+/* Ondas do brandboard na virada do vinho para o creme */
+.builder .waves { position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: clamp(70px, 11vw, 170px); z-index: 3; pointer-events: none; }
+.builder .waves svg { width: 100%; height: 100%; }
 @media (min-width: 861px) {
-  .craft .wrap { width: min(1320px, 94vw); grid-template-columns: 1.45fr 1fr; gap: 3.5rem; }
-  .craft .craft-scene { aspect-ratio: auto; height: min(74svh, 720px); margin-top: 2.5rem; }
+  .craft .wrap { width: min(1320px, 92vw); grid-template-columns: 1.55fr 1fr; gap: 3rem; }
 }
 @media (max-width: 860px) {
-  .cine .craft { display: block; padding: 6rem 0 0; }
-  .cine .craft .wrap { display: block; }
-  .cine .craft .craft-scene { position: sticky; top: 84px; z-index: 2; box-shadow: 0 -60px 0 24px var(--wine), 0 0 0 24px var(--wine); }
-  .cine .craft .craft-text { position: relative; z-index: 1; padding-top: 3rem; }
+  .craft, .cine .craft { display: block; padding: 0 0 2rem; overflow: visible; background: var(--grain), var(--cream); }
+  .craft .wrap { display: block; width: auto; }
+  .craft .craft-scene { position: sticky; top: 0; height: 56svh; z-index: 2;
+    background: radial-gradient(70% 52% at 50% 58%, rgba(243, 184, 199, 0.8), transparent), linear-gradient(var(--cream) 86%, rgba(255, 245, 237, 0)); }
+  .craft .photo, .craft .photo:hover { left: 8%; width: 84%; top: 22%; height: 66%; }
+  .craft-text { width: 92vw; margin-inline: auto; padding-top: 1.5rem; }
   .cine .craft .steps { gap: 0; }
-  .cine .craft .steps li { min-height: 55svh; }
-  .cine .craft .steps li:last-child { min-height: 62svh; }
+  .cine .craft .steps li { min-height: 48svh; }
 }
+
 .intro .hero h1 .line > span { animation-play-state: paused; }
 .offscreen .stem-g, .offscreen .blob { animation-play-state: paused; }
 .controls .btn { justify-content: center; }
@@ -47,7 +58,7 @@ html, body { overflow-x: clip; }
 @media (max-width: 860px) {
   .hero h1 .line { white-space: nowrap; }
   .hero .stage { width: min(100%, 47svh); }
-  .sec-head, .grid, .panel, .craft .wrap { min-width: 0; }
+  .sec-head, .grid, .panel { min-width: 0; }
   .grid { grid-template-columns: 1fr; }
   .contact .bouquet-bg { display: none; }
 }
@@ -55,3 +66,9 @@ html, body { overflow-x: clip; }
 /* Desempenho: rolar sem borrar nem redesenhar o que não muda. */
 .nav.stuck { backdrop-filter: none; background: rgba(255, 245, 237, 0.96); }
 .hero .blob { filter: none; will-change: transform; }
+
+/* Flor viajante */
+.traveler { position: fixed; left: 0; top: 0; pointer-events: none; visibility: hidden; will-change: transform; }
+.traveler > div { position: absolute; inset: 0; animation: traveler 3.2s ease-in-out infinite alternate; }
+@keyframes traveler { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@media print { .traveler { display: none; } }

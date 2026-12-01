@@ -181,6 +181,13 @@ function bouquetSVG(items, opts = {}) {
     <g filter="url(#fuzz)">${parts.join("")}<g class="wrapart">${wrapSvg}</g></g></svg>`;
 }
 
+// Uma flor solta, vista de frente, com duas folhas.
+function flowerSVG(type, color) {
+  const leaf = (r) => `<g transform="rotate(${r}) translate(0 -18)">${fuzzy(loop(46, 13), LEAF, 6, LEAF)}</g>`;
+  const dy = type === "tulipa" ? 26 : 0;
+  return `<svg viewBox="-72 -72 144 144" xmlns="http://www.w3.org/2000/svg"><g filter="url(#fuzz)"><g transform="translate(0 ${dy})"><g class="stalk">${leaf(128)}${leaf(-128)}</g>${HEADS[type](color)}</g></g></svg>`;
+}
+
 // Filtro de ruído compartilhado (injetado uma única vez).
 function injectFilters() {
   if (document.getElementById("fuzz")) return;
@@ -194,6 +201,6 @@ function injectFilters() {
   );
 }
 
-window.Afetto = { bouquetSVG, injectFilters, setBloom, bake, PALETTE };
+window.Afetto = { bouquetSVG, flowerSVG, injectFilters, setBloom, bake, PALETTE };
 
 })();

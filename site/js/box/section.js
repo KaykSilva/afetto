@@ -13,8 +13,9 @@
       if (!stage || contextLost) return;
       stage.setProgress(state.progress);
       var active = state.progress < 0.35 ? 0 : state.progress < 0.80 ? 1 : 2;
-      steps.forEach(function (step, index) { step.style.opacity = index === active ? '1' : '0.25'; });
+      steps.forEach(function (step, index) { step.style.opacity = index === active ? '1' : '0.5'; });
     }
+    api.scene = { stage: function () { return contextLost ? null : stage; }, progress: function () { return state.progress; } };
     function resize() { if (stage) stage.resize(); }
     function lost() { contextLost = true; section.classList.remove('is-mounted'); steps.forEach(function (step) { step.style.opacity = ''; }); }
     function restored() { if (stage && !disposed) { contextLost = false; section.classList.add('is-mounted'); paint(); root.ScrollTrigger.refresh(); } }
@@ -27,7 +28,7 @@
     });
     var near = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting || stage || failed || disposed) return;
-      try { stage = api.mount(canvas, { mobile: !options.wide }); } catch (error) { stage = null; }
+      try { stage = api.mount(canvas, { mobile: !options.wide, focus: options.wide ? { x: 0.35, y: 0.55, w: 0.6, h: 0.86 } : { x: 0.5, y: 0.6, w: 1, h: 0.78 } }); } catch (error) { stage = null; }
       if (!stage) {
         failed = true;
         animation.scrollTrigger.kill(); animation.kill();
@@ -55,6 +56,7 @@
       root.removeEventListener('resize', resize);
       canvas.removeEventListener('webglcontextlost', lost);
       canvas.removeEventListener('webglcontextrestored', restored);
+      api.scene = null;
       if (stage) stage.dispose();
       section.classList.remove('is-mounted');
       steps.forEach(function (step) { step.style.opacity = ''; });

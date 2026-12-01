@@ -18,7 +18,7 @@
     var hemisphere = new T.HemisphereLight(0xfff7ed, 0x9b7980, 1.5);
     scene.add(hemisphere);
     var key = new T.DirectionalLight(0xffdfbc, 2.2);
-    key.position.set(-4, 8, 5);
+    key.position.set(4.5, 8, 3.5);
     key.castShadow = !mobile;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.left = -6; key.shadow.camera.right = 6;
@@ -27,9 +27,9 @@
     key.shadow.bias = -0.0002;
     scene.add(key);
     var fill = new T.DirectionalLight(0xfff4ed, 0.8);
-    fill.position.set(5, 4, -4);
+    fill.position.set(-4, 4, 6);
     scene.add(fill);
-    var table = new T.Mesh(new T.PlaneGeometry(30, 30), new T.ShadowMaterial({ opacity: 0.18 }));
+    var table = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ color: 0x5a0a2c, opacity: 0.24 }));
     table.rotation.x = -Math.PI / 2;
     table.position.y = -0.01;
     table.receiveShadow = !mobile;
@@ -46,6 +46,8 @@
         scene.add(part.group);
       }
     });
+    // Região do canvas (em frações) onde a caixa deve caber.
+    function focus() { return options && options.focus || { x: 0.5, y: 0.5, w: 1, h: 1 }; }
     function mix(a, b, t) { return a + (b - a) * t; }
     function smooth(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
     function positionCamera(p) {
@@ -53,7 +55,7 @@
         { p: 0, x: 0.01, y: 12, z: 6, target: 0, span: 8.2 },
         { p: 0.34, x: 7, y: 7, z: 9, target: 0.45, span: 7.3 },
         { p: 0.5, x: 5, y: 9, z: 7, target: 0.9, span: 6 },
-        { p: 0.64, x: 4, y: 9, z: 6.5, target: 0.6, span: 4.6 },
+        { p: 0.64, x: 4, y: 9, z: 6.5, target: 0.6, span: 5.3 },
         { p: 0.69, x: 5, y: 8.5, z: 7.5, target: 1.1, span: 5.9 },
         { p: 1, x: 7, y: 8, z: 9, target: 0.6, span: 5.6 }
       ];
@@ -63,10 +65,12 @@
       var aspect = (canvas.clientWidth || canvas.width || 1) / (canvas.clientHeight || canvas.height || 1);
       var ty = mix(a.target, b.target, t), span = mix(a.span, b.span, t);
       // Distância que faz caber "span" na altura e na largura.
-      var dist = span / 2 / Math.tan(camera.fov * Math.PI / 360) * Math.max(1, 1 / aspect);
+      var fit = focus(), dist = span / 2 / Math.tan(camera.fov * Math.PI / 360) * Math.max(1 / fit.h, 1 / (aspect * fit.w));
       camera.position.set(mix(a.x, b.x, t), mix(a.y, b.y, t), mix(a.z, b.z, t)).normalize().multiplyScalar(dist);
       camera.position.y += ty;
       camera.aspect = aspect;
+      var vw = canvas.clientWidth || 1, vh = canvas.clientHeight || 1;
+      camera.setViewOffset(vw, vh, (0.5 - fit.x) * vw, (0.5 - fit.y) * vh, vw, vh);
       camera.lookAt(0, ty, 0);
       camera.updateProjectionMatrix();
     }
@@ -97,6 +101,11 @@
       setProgress: setProgress,
       resize: resize,
       setVisible: function (value) { visible = !!value; if (!visible && frame !== null) { root.cancelAnimationFrame(frame); frame = null; } if (visible) requestRender(); },
+      project: function (x, y, z) { // ponto da cena em fração do canvas
+        camera.updateMatrixWorld();
+        var v = new T.Vector3(x, y, z).project(camera);
+        return { x: (v.x + 1) / 2, y: (1 - v.y) / 2 };
+      },
       renderOnce: function () { if (disposed || lost) return; if (frame !== null) root.cancelAnimationFrame(frame); frame = null; renderer.render(scene, camera); },
       dispose: function () {
         if (disposed) return;
