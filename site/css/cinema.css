@@ -1,0 +1,57 @@
+/* Camada cinematográfica: preloader, fundo, cena fixa */
+html { scroll-behavior: auto; }
+html, body { overflow-x: clip; }
+@media (hover: none) { .hero .hint { display: none; } }
+#loader { display: none; position: fixed; inset: 0; z-index: 100; background: var(--cream); place-items: center; }
+.intro #loader { display: grid; }
+.intro body { overflow: hidden; }
+#loader .mark { position: relative; width: min(460px, 76vw); aspect-ratio: 1536/1024; }
+#loader .mark > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+#loader img { opacity: 0; }
+#loader .draw { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
+.backdrop { position: fixed; inset: 0; z-index: -1; background: var(--wine); opacity: 0; pointer-events: none; }
+.cine .builder, .cine .craft { background: transparent; }
+
+.craft { background: var(--wine); color: var(--cream); min-height: 100svh; display: grid; align-items: center; padding: 5rem 0; }
+.craft h2 { color: var(--cream); }
+.craft p, .craft .steps span { color: var(--pink); }
+.craft .accent, .craft .eyebrow, .contact .accent { color: var(--orange); }
+.craft .steps b { color: var(--cream); }
+.craft .steps li::before { box-shadow: 0 0 0 5px var(--wine), 0 0 0 8px var(--orange); }
+.craft .craft-scene { position: relative; aspect-ratio: 4/3; border-radius: var(--r-lg); overflow: hidden; background: radial-gradient(circle, rgba(239, 145, 170, 0.2), transparent 70%), var(--cream); }
+.craft .box3d, .craft .photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.craft .box3d { display: block; opacity: 0; }
+.craft .photo, .craft .photo:hover { transform: none; transition: none; }
+.craft .photo img { width: 100%; height: 100%; object-fit: cover; }
+.craft.is-mounted .box3d { opacity: 1; }
+.craft.is-mounted .photo { visibility: hidden; }
+.craft .craft-description { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* O layout não depende do 3D ter montado: nada pula durante a rolagem. */
+@media (min-width: 861px) {
+  .craft .wrap { width: min(1320px, 94vw); grid-template-columns: 1.45fr 1fr; gap: 3.5rem; }
+  .craft .craft-scene { aspect-ratio: auto; height: min(74svh, 720px); margin-top: 2.5rem; }
+}
+@media (max-width: 860px) {
+  .cine .craft { display: block; padding: 6rem 0 0; }
+  .cine .craft .wrap { display: block; }
+  .cine .craft .craft-scene { position: sticky; top: 84px; z-index: 2; box-shadow: 0 -60px 0 24px var(--wine), 0 0 0 24px var(--wine); }
+  .cine .craft .craft-text { position: relative; z-index: 1; padding-top: 3rem; }
+  .cine .craft .steps { gap: 0; }
+  .cine .craft .steps li { min-height: 55svh; }
+  .cine .craft .steps li:last-child { min-height: 62svh; }
+}
+.intro .hero h1 .line > span { animation-play-state: paused; }
+.offscreen .stem-g, .offscreen .blob { animation-play-state: paused; }
+.controls .btn { justify-content: center; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .hero h1 .line { white-space: nowrap; }
+  .hero .stage { width: min(100%, 47svh); }
+  .sec-head, .grid, .panel, .craft .wrap { min-width: 0; }
+  .grid { grid-template-columns: 1fr; }
+  .contact .bouquet-bg { display: none; }
+}
+
+/* Desempenho: rolar sem borrar nem redesenhar o que não muda. */
+.nav.stuck { backdrop-filter: none; background: rgba(255, 245, 237, 0.96); }
+.hero .blob { filter: none; will-change: transform; }

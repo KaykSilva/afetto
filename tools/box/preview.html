@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prévia da caixa</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f8eee8}canvas{display:block;width:100%;height:100%}</style></head>
+<body><canvas id="box"></canvas>
+<script src="../../site/vendor/three.min.js"></script>
+<script src="../../site/js/box/logo-data.js"></script>
+<script src="../../site/js/box/carton.js"></script>
+<script src="../../site/js/box/flowers3d.js"></script>
+<script src="../../site/js/box/lid.js"></script>
+<script src="../../site/js/box/ribbon.js"></script>
+<script src="../../site/js/box/stage.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.hash.slice(1));
+  var scene = window.AfettoBox.mount(document.getElementById('box'), { mobile: params.get('mobile') === '1' || params.get('mobile') === 'true' });
+  if (!scene) return;
+  function update() {
+    params = new URLSearchParams(location.hash.slice(1));
+    scene.setProgress(Number(params.get('p')) || 0);
+    scene.renderOnce();
+    window.ready = true;
+  }
+  window.addEventListener('resize', function () { scene.resize(); scene.renderOnce(); });
+  window.addEventListener('hashchange', update);
+  update();
+}());
+</script></body></html>
