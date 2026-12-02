@@ -95,6 +95,7 @@ async function bake(svg) {
   try {
     const jobs = [...svg.querySelectorAll(".petal, .stalk, .wrapart")].map(async (el) => {
       const b = el.getBBox(), m = 10;
+      if (!b.width || !b.height) throw new Error("elemento sem tamanho"); // escondido: mantém o vetor
       const box = [b.x - m, b.y - m, b.width + 2 * m, b.height + 2 * m].map(Math.round);
       return [el, box, await raster(el.innerHTML, box, el.matches(".petal") ? 3 : 2.5)];
     });

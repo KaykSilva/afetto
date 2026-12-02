@@ -72,3 +72,12 @@ html, body { overflow-x: clip; }
 .traveler > div { position: absolute; inset: 0; animation: traveler 3.2s ease-in-out infinite alternate; }
 @keyframes traveler { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 @media print { .traveler { display: none; } }
+
+/* Virada em chenille (js/seams.js) */
+.seams .backdrop, .seams .builder .waves { display: none; }
+.seams .builder, .seams.cine .builder { background: var(--wine); border-radius: 0; }
+.seam { position: absolute; left: 0; right: 0; height: 300px; z-index: 3; pointer-events: none; display: none; }
+.seams .seam { display: block; }
+.seam-top { top: -150px; }
+.seam-bottom { bottom: -150px; }
+.seam canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

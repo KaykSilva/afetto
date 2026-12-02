@@ -64,7 +64,7 @@
     const t = clamp((s - s0) / Math.max(1, s1 - s0));
     return { x: x + Math.sin(s / 170) * Math.max(0, (M.gutter - size) / 2) * 0.8, y: mix(OUT, IN, t) * H, rot: Math.sin(s / 220) * 16 };
   };
-  const cross = (a, b, g, t, s) => ({ x: mix(a, b, ss(t)), y: g - s, rot: (b > a ? 1 : -1) * 360 * ss(t), bloom: 1 - 0.4 * Math.sin(Math.PI * t) });
+  const cross = (a, b, g, t, s) => ({ z: 4, x: mix(a, b, ss(t)), y: g - s, rot: (b > a ? 1 : -1) * 360 * ss(t), bloom: 1 - 0.4 * Math.sin(Math.PI * t) });
 
   function where(s) {
     const { L, R } = M, [h0, h1] = M.hero, [c0, c1] = M.craft;
@@ -142,7 +142,7 @@
     el.style.width = el.style.height = base + "px";
     el.style.zIndex = f.z || 1;
     el.style.transform = `translate3d(${(f.x - base / 2).toFixed(1)}px,${(f.y - base / 2).toFixed(1)}px,0) rotate(${(f.rot || 0).toFixed(1)}deg) scale(${Math.max(0.01, sc).toFixed(3)})`;
-    for (const n in layers) layers[n].d.style.display = n === f.look ? "" : "none";
+    for (const n in layers) layers[n].d.style.visibility = n === f.look ? "" : "hidden";
     const L = layers[f.look], b = Math.round((f.bloom ?? 1) * 60) / 60;
     if (L.last !== b) {
       L.last = b;
