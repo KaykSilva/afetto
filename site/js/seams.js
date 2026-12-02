@@ -184,5 +184,5 @@ void main() {
 
   root.classList.add("seams");
   seam({ host: builder, at: "top", old: INK.cream, fresh: INK.wine, wires: [INK.pink, INK.orange, INK.deep], seed: 2 });
-  seam({ host: builder, at: "bottom", old: INK.wine, fresh: INK.cream, wires: [INK.deep, INK.orange, INK.pink], seed: 7 });
+  if (!root.classList.contains("spiral")) seam({ host: builder, at: "bottom", old: INK.wine, fresh: INK.cream, wires: [INK.deep, INK.orange, INK.pink], seed: 7 });
 })();
